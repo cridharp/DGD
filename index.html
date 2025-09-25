@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>Digital Groceries Diary Tool</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
+  body {
+    font-family: 'Poppins', sans-serif;
+    margin: 0;
+    background: linear-gradient(145deg, #556b2f, #6b8e23);
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    padding: 0 10px;
+  }
+  header {
+    background: linear-gradient(145deg, #708238, #556b2f);
+    box-shadow: 3px 3px 10px #334411, -3px -3px 10px #889955;
+    padding: 15px 10px;
+    text-align: center;
+    font-size: 1.5em;
+    font-weight: 600;
+    border-radius: 0 0 20px 20px;
+    word-wrap: break-word;
+  }
+  main {
+    flex-grow: 1;
+    overflow-y: auto;
+    padding: 15px 0;
+    background: linear-gradient(145deg, #6b8e23, #556b2f);
+    border-radius: 20px;
+    margin: 15px 0;
+    box-shadow: inset 3px 3px 8px #445505, inset -3px -3px 8px #aade61;
+  }
+  .category-section {
+    margin-bottom: 25px;
+    background: linear-gradient(145deg, #687e15, #3e4e0d);
+    padding: 12px 10px;
+    border-radius: 20px;
+    box-shadow: 5px 5px 15px #2b3c00, -5px -5px 15px #a5cf33;
+  }
+  h2 {
+    text-align: center;
+    margin-bottom: 12px;
+    user-select: none;
+    font-size: 1.25em;
+  }
+  table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 8px 12px;
+    display: block;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  th, td {
+    min-width: 70px;
+    background: linear-gradient(145deg, #718c3f, #4f6919);
+    padding: 8px;
+    border-radius: 10px;
+    box-shadow: 2px 2px 5px #263c00, -2px -2px 5px #96cf33;
+    text-align: left;
+    vertical-align: middle;
+    font-size: 0.9em;
+  }
+  th {
+    box-shadow: inset 3px 3px 6px #4a6a00, inset -3px -3px 6px #8fbc3f;
+  }
+  input[type=checkbox] {
+    transform: scale(1.5);
+    cursor: pointer;
+    margin: 0 5px 0 0;
+  }
+  input[type=text].quantityInput {
+    width: 80px;
+    border-radius: 8px;
+    border: none;
+    padding: 6px;
+    font-size: 1em;
+    box-shadow: inset 2px 2px 5px #334400, inset -2px -2px 5px #a4d022;
+    background: #fff9db;
+    color: #394d00;
+  }
+  input[type=text].quantityInput:disabled {
+    background: #334400;
+    color: #aade61;
+  }
+  .medicine-input {
+    width: 140px;
+    border-radius: 10px;
+    border: none;
+    padding: 7px;
+    margin-left: 8px;
+    box-shadow: inset 4px 4px 8px #334400, inset -4px -4px 8px #aade61;
+    background: linear-gradient(145deg, #557233, #7a8d39);
+    color: #eef3d5;
+    font-size: 1em;
+  }
+  button {
+    background: linear-gradient(145deg, #8fb448, #5f7f12);
+    border: none;
+    border-radius: 24px;
+    padding: 14px 30px;
+    color: #f6f9ef;
+    font-weight: 600;
+    box-shadow: 3px 3px 12px #446000, -3px -3px 12px #aade61;
+    cursor: pointer;
+    transition: background 0.3s ease;
+    user-select: none;
+    margin: 0 auto 20px auto;
+    display: block;
+    font-size: 1.1em;
+  }
+  button:hover {
+    background: linear-gradient(145deg, #5f7f12, #8fb448);
+  }
+  .welcome-msg {
+    text-align: center;
+    padding: 18px 10px 10px;
+    font-size: 1.3em;
+    font-weight: 600;
+    user-select: none;
+    word-wrap: break-word;
+  }
+  footer {
+    background: linear-gradient(145deg, #495d06, #303b03);
+    padding: 12px 10px;
+    text-align: center;
+    font-size: 1em;
+    border-radius: 20px 20px 0 0;
+    color: #d0e88d;
+    word-wrap: break-word;
+  }
+  /* Scrollbar styling for mobile smoothness */
+  table::-webkit-scrollbar {
+    height: 6px;
+  }
+  table::-webkit-scrollbar-thumb {
+    background: #aade61;
+    border-radius: 3px;
+  }
+  table::-webkit-scrollbar-track {
+    background: #556b2f;
+    border-radius: 3px;
+  }
+</style>
+</head>
+<body>
+<header>Digital Groceries Diary Tool</header>
+<div class="welcome-msg" id="welcomeMsg">DIGITAL GROCERIES DAIRY TOOL - 628 141 6129</div>
+<main>
+<form id="groceryForm">
+
+<div class="category-section" id="groceriesSection">
+<h2>Groceries</h2>
+<table id="groceriesTable">
+<thead><tr><th>Select</th><th>Item</th><th>Quantity</th></tr></thead>
+<tbody>
+<!-- Groceries items added by JS -->
+</tbody>
+</table>
+</div>
+
+<div class="category-section" id="vegetablesSection">
+<h2>Vegetables</h2>
+<table id="vegetablesTable">
+<thead><tr><th>Select</th><th>Item</th><th>Quantity</th></tr></thead>
+<tbody>
+<!-- Vegetables items added by JS -->
+</tbody>
+</table>
+</div>
+
+<div class="category-section" id="fruitsSection">
+<h2>Fruits</h2>
+<table id="fruitsTable">
+<thead><tr><th>Select</th><th>Item</th><th>Quantity</th></tr></thead>
+<tbody>
+<!-- Fruits items added by JS -->
+</tbody>
+</table>
+</div>
+
+<div class="category-section" id="medicineSection">
+<h2>Medicines & Regular Diseases</h2>
+<table id="medicineTable">
+<thead><tr><th>Select</th><th>Item / Write Manually</th><th>Quantity</th></tr></thead>
+<tbody>
+<tr><td><input type="checkbox" class="medicineCheck" value="Headache" /></td><td>Headache</td><td><input type="text" class="quantityInput" placeholder="e.g. 2 tablets" disabled /></td></tr>
+<tr><td><input type="checkbox" class="medicineCheck" value="Stomachache" /></td><td>Stomachache</td><td><input type="text" class="quantityInput" placeholder="e.g. 1 pack" disabled /></td></tr>
+<tr><td><input type="checkbox" class="medicineCheck" value="Fever" /></td><td>Fever</td><td><input type="text" class="quantityInput" placeholder="e.g. 500 mg" disabled /></td></tr>
+<tr><td><input type="checkbox" class="medicineCheck" value="Gastric Problems" /></td><td>Gastric Problems</td><td><input type="text" class="quantityInput" placeholder="e.g. 5 capsules" disabled /></td></tr>
+<tr>
+  <td><input type="checkbox" class="medicineCheck" value="Other" /></td>
+  <td><input type="text" class="medicine-input" placeholder="Write medicine or disease" /></td>
+  <td><input type="text" class="quantityInput" placeholder="e.g. 10 ml" disabled /></td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<button type="submit">Submit</button>
+</form>
+</main>
+<footer>Tool Designed By Sreedhar Polipongu Contact: 628 141 6129 </footer>
+
+<script>
+// Time-based greeting
+function updateGreeting() {
+  const welcome = document.getElementById('welcomeMsg');
+  const now = new Date();
+  const hour = now.getHours();
+  let greeting = 'Welcome';
+  if(hour < 12) greeting = 'Good Morning';
+  else if(hour < 18) greeting = 'Good Afternoon';
+  else greeting = 'Good Evening';
+  welcome.textContent = greeting + ' to the Digital Groceries Diary Tool';
+}
+updateGreeting();
+
+// Latest detailed grocery, vegetable, and fruit lists with 100+ items each (example)
+const groceries = [
+  "Rice", "Wheat Flour", "Sugar", "Salt", "Cooking Oil", "Tea", "Coffee", "Pulses", "Dry Beans", "Salted Snacks",
+  "Honey", "Jaggery", "Vinegar", "Mayonnaise", "Pickles", "Noodles", "Pasta", "Bread", "Biscuits", "Peanut Butter",
+  "Lentils", "Black Pepper", "Cumin", "Turmeric Powder", "Chili Powder", "Garam Masala", "Oats", "Cornflakes", "Milk Powder",
+  "Canned Beans", "Canned Vegetables", "Mushrooms (Canned)", "Tomato Puree", "Malt Extract", "Yeast", "Chocolate", "Cookies",
+  "Jam", "Peanut Oil", "Olive Oil", "Soy Sauce", "Wheat Bran", "Cornmeal", "Baking Powder", "Baking Soda", "Gelatin",
+  "Powdered Milk", "Condensed Milk", "Coconut Milk", "Curry Leaves", "Mustard Seeds", "Chickpeas", "Barley", "Semolina",
+  "Brown Sugar", "Molasses", "Maple Syrup", "Poppy Seeds", "Vanilla Essence", "Rose Water", "Saffron", "Almonds", "Cashews",
+  "Walnuts", "Peanuts", "Chestnuts", "Dried Apricots", "Raisins", "Prunes", "Cinnamon Sticks", "Cloves", "Nutmeg", "Cardamom",
+  "Star Anise", "Fennel Seeds", "Dill Seeds", "Fenugreek", "Tamarind Paste", "Arrowroot Powder", "Cornstarch", "Sweetener", "Cafe Powder"
+];
+const vegetables = [
+  "Tomato", "Onion", "Potato", "Carrot", "Cabbage", "Spinach", "Cauliflower", "Bell Pepper", "Green Beans", "Cucumber",
+  "Brinjal", "Radish", "Beetroot", "Pumpkin", "Sweet Corn", "Green Peas", "Lettuce", "Garlic", "Ginger", "Chili",
+  "Broccoli", "Zucchini", "Asparagus", "Celery", "Leek", "Okra", "Turnip", "Parsnip", "Fennel", "Artichoke",
+  "Chinese Cabbage", "Kale", "Arugula", "Swiss Chard", "Mustard Greens", "Collard Greens", "Endive", "Watercress",
+  "Mushrooms", "Spring Onions", "Shallots", "Sweet Potato", "Yam", "Radicchio", "Brussels Sprouts", "Bamboo Shoots",
+  "Bean Sprouts", "Chayote", "Celeriac", "Daikon", "Jicama", "Kohlrabi", "Nopales", "Rutabaga"
+];
+const fruits = [
+  "Apple", "Banana", "Orange", "Grapes", "Pineapple", "Papaya", "Watermelon", "Mango", "Strawberry", "Blueberry",
+  "Pear", "Peach", "Cherry", "Guava", "Pomegranate", "Lychee", "Kiwi", "Fig", "Date", "Coconut",
+  "Apricot", "Avocado", "Blackberry", "Cantaloupe", "Cranberry", "Dragon Fruit", "Elderberry", "Gooseberry",
+  "Jackfruit", "Lemon", "Lime", "Mandarin", "Nectarine", "Olives", "Passion Fruit", "Persimmon", "Plum", "Raspberry",
+  "Starfruit", "Tangerine", "Tomato (Fruit)", "Ugli Fruit", "Boysenberry", "Currant", "Mulberry", "Quince"
+];
+
+function createItemRow(item, category) {
+  return `<tr><td><input type="checkbox" class="itemCheck" data-category="${category}" value="${item}" /></td>` +
+         `<td>${item}</td>` +
+         `<td><input type="text" class="quantityInput" placeholder="e.g. 1kg, 200 Gms" disabled /></td></tr>`;
+}
+
+function populateTables() {
+  const groceriesTableBody = document.querySelector('#groceriesTable tbody');
+  const vegetablesTableBody = document.querySelector('#vegetablesTable tbody');
+  const fruitsTableBody = document.querySelector('#fruitsTable tbody');
+
+  groceries.forEach(item => groceriesTableBody.innerHTML += createItemRow(item, 'Groceries'));
+  vegetables.forEach(item => vegetablesTableBody.innerHTML += createItemRow(item, 'Vegetables'));
+  fruits.forEach(item => fruitsTableBody.innerHTML += createItemRow(item, 'Fruits'));
+}
+
+populateTables();
+
+// Enable quantity input only if item is checked
+document.addEventListener('change', function(event) {
+  if(event.target.classList.contains('itemCheck')) {
+    const quantityInput = event.target.parentElement.nextElementSibling.nextElementSibling.querySelector('.quantityInput');
+    quantityInput.disabled = !event.target.checked;
+    if(!event.target.checked) quantityInput.value = '';
+  }
+  if(event.target.classList.contains('medicineCheck')) {
+    const quantityInput = event.target.parentElement.nextElementSibling.nextElementSibling.querySelector('.quantityInput');
+    quantityInput.disabled = !event.target.checked;
+    if(!event.target.checked) quantityInput.value = '';
+  }
+});
+
+// Form submission event
+document.getElementById('groceryForm').addEventListener('submit', function(e) {
+  e.preventDefault();
+
+  const data = {
+    Groceries: [],
+    Vegetables: [],
+    Fruits: [],
+    Medicines: []
+  };
+
+  // Collect groceries
+  document.querySelectorAll('#groceriesTable tbody tr').forEach(row => {
+    const checkbox = row.querySelector('.itemCheck');
+    const quantityInput = row.querySelector('.quantityInput');
+    if (checkbox.checked && quantityInput.value.trim() !== '') {
+      data.Groceries.push({item: checkbox.value, qty: quantityInput.value.trim()});
+    }
+  });
+
+  // Collect vegetables
+  document.querySelectorAll('#vegetablesTable tbody tr').forEach(row => {
+    const checkbox = row.querySelector('.itemCheck');
+    const quantityInput = row.querySelector('.quantityInput');
+    if (checkbox.checked && quantityInput.value.trim() !== '') {
+      data.Vegetables.push({item: checkbox.value, qty: quantityInput.value.trim()});
+    }
+  });
+
+  // Collect fruits
+  document.querySelectorAll('#fruitsTable tbody tr').forEach(row => {
+    const checkbox = row.querySelector('.itemCheck');
+    const quantityInput = row.querySelector('.quantityInput');
+    if (checkbox.checked && quantityInput.value.trim() !== '') {
+      data.Fruits.push({item: checkbox.value, qty: quantityInput.value.trim()});
+    }
+  });
+
+  // Collect medicines
+  document.querySelectorAll('#medicineTable tbody tr').forEach(row => {
+    const checkbox = row.querySelector('.medicineCheck');
+    const quantityInput = row.querySelector('.quantityInput');
+    const inputManual = row.querySelector('.medicine-input');
+    if (checkbox.checked && quantityInput.value.trim() !== '') {
+      const medicineName = inputManual ? inputManual.value.trim() : checkbox.value;
+      if(medicineName === '' && inputManual) {
+        alert('Please enter medicine/disease name.');
+        throw 'Medicine name missing';
+      }
+      data.Medicines.push({item: medicineName || checkbox.value, qty: quantityInput.value.trim()});
+    }
+  });
+
+  // Create a new window with the list
+  const listWindow = window.open('', '_blank');
+  listWindow.document.write('<html><head><title>Selected Grocery List</title>');
+  listWindow.document.write('<style>body { font-family: Arial, sans-serif; padding: 20px; background: #f7f9f4; color: #2c5d04; } h1 { text-align: center; } h2 { margin-top: 30px; } ul { list-style-type: none; padding-left: 0; } ul li { background: #c9d686; margin: 5px 0; padding: 8px 12px; border-radius: 8px; } a.shareWhatsapp { display: inline-block; margin-top: 20px; background: #25d366; color: white; padding: 10px 20px; text-decoration: none; border-radius: 25px; font-weight: bold; box-shadow: 3px 3px 8px #128c22, -3px -3px 8px #40d060; }</style>');
+  listWindow.document.write('</head><body>');
+  listWindow.document.write('<h1>Selected Grocery List</h1>');
+
+  for(let category in data) {
+    if(data[category].length > 0) {
+      listWindow.document.write(`<h2>${category}</h2><ul>`);
+      data[category].forEach(item => {
+        listWindow.document.write(`<li>${item.item} - Quantity: ${item.qty}</li>`);
+      });
+      listWindow.document.write('</ul>');
+    }
+  }
+
+  // WhatsApp share link
+  let text = 'My%20Grocery%20List%3A%0A';
+  for(let category in data) {
+    if(data[category].length > 0) {
+      text += category + '%3A%0A';
+      data[category].forEach(item => {
+        text += `- ${item.item} (Qty: ${item.qty})%0A`;
+      });
+    }
+  }
+
+  let whatsappURL = `https://wa.me/?text=${text}`;
+  listWindow.document.write(`<a class='shareWhatsapp' href='${whatsappURL}' target='_blank'>Share List on WhatsApp</a>`);
+
+  listWindow.document.write('</body></html>');
+  listWindow.document.close();
+});
+</script>
+</body>
+</html>
